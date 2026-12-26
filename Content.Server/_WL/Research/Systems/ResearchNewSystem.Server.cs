@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.Power.EntitySystems;
+using Content.Shared._WL.DataStorages.Components;
 using Content.Shared._WL.Research;
 using Content.Shared._WL.Research.Components;
 using Content.Shared._WL.Research.Prototypes;
@@ -148,7 +149,7 @@ public sealed partial class ResearchSystemNew
         if (!Resolve(uid, ref server) || !Resolve(uid, ref storage))
             return false;
 
-        TryWritePoints(uid, ref pointsData, out var writedData, storage);
+        _pointsStorage.TryWritePoints(uid, ref pointsData, out var writedData, storage);
 
         if (!modifyStatistic)
             return true;

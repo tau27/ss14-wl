@@ -1,8 +1,9 @@
 using System.Linq;
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._WL.DataStorages.Systems;
+using Content.Shared._WL.Research;
 using Content.Shared._WL.Research.Components;
 using Content.Shared._WL.Research.Systems;
-using Content.Shared._WL.Research;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -14,6 +15,8 @@ public sealed partial class ResearchSystemNew : SharedResearchNewSystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private PointsDataStorageSystem _pointsStorage = default!;
+    [Dependency] private RecipesStorageSystem _recipesStorage = default!;
 
     public override void Initialize()
     {
@@ -22,7 +25,6 @@ public sealed partial class ResearchSystemNew : SharedResearchNewSystem
         InitializeServer();
         InitializeSource();
         InitializeTerminal();
-        InitializeData();
         InitializeCommands();
     }
 

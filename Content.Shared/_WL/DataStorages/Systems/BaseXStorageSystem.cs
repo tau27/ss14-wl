@@ -12,7 +12,7 @@ namespace Content.Shared._WL.DataStorages.Systems;
 public abstract partial class BaseXStorageSystem<T> : EntitySystem where T : BaseXStorageComponent
 {
     [Dependency] protected ItemSlotsSystem ItemSlots = default!;
-    [Dependency] protected DataStoragesSystem DataStorage = default!;
+    [Dependency] protected SharedDataStoragesSystem DataStorage = default!;
     [Dependency] protected SharedUserInterfaceSystem UI = default!;
 
     public override void Initialize()

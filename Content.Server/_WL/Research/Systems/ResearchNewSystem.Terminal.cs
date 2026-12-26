@@ -1,4 +1,5 @@
 using Content.Server.Power.EntitySystems;
+using Content.Shared._WL.DataStorages.Components;
 using Content.Shared._WL.Research;
 using Content.Shared._WL.Research.Prototypes;
 using Content.Shared._WL.Research.Components;

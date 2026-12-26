@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Power.EntitySystems;
+using Content.Shared._WL.DataStorages.Components;
 using Content.Shared._WL.Research;
 using Content.Shared._WL.Research.Components;
 using Content.Shared._WL.Research.Prototypes;
@@ -83,7 +84,7 @@ public sealed partial class ResearchSystemNew
 
         var research = ProtoMan.Index(researchId);
 
-        TryWriteRecipes(uid, ref research.RecipeUnlocks, out _, recipes);
+        _recipesStorage.TryWriteRecipes(uid, ref research.RecipeUnlocks, out _, recipes);
     }
 
     private bool TryStartResearch(EntityUid uid, ProtoId<ResearchPrototype> researchId, TechnologyServerComponent? techServer = null, ProtoId<ResearchModePrototype>? modeId = null)
@@ -139,7 +140,7 @@ public sealed partial class ResearchSystemNew
         if (!points.Points.IsSuperset(research.PointsCost * modeProto.PointsModifier))
             return ResearchDepsStatus.PointsReq;
 
-        if (!CanWriteRecipes(uid, research.RecipeUnlocks, recipes))
+        if (!_recipesStorage.CanWriteRecipes(uid, research.RecipeUnlocks, recipes))
             return ResearchDepsStatus.StorageReq;
 
         if (researchState.Status != ResearchStatus.NotResearched)

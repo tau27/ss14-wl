@@ -9,7 +9,7 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared._WL.DataStorages.Systems;
 
-public sealed partial class DataStoragesSystem : EntitySystem
+public abstract partial class SharedDataStoragesSystem : EntitySystem
 {
     [SubscribeLocalEvent]
     private void OnDataStorageInit(Entity<DataStorageComponent> ent, ref MapInitEvent args) =>
